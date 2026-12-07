@@ -186,7 +186,7 @@
 							"value": "@activity('read_table_details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						},
-						"merge_key": {
+						"merge_keys": {
 							"value": "@coalesce(activity('read_table_details').output.firstRow.merge_keys,'')",
 							"type": "Expression"
 						},

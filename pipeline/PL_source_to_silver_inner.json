@@ -144,7 +144,7 @@
 					"notebookPath": "/Users/bhaskaradhikari0@gmail.com/healthcare repo/healthcare-AZURE-Databricks/Landing_to_Bronze1",
 					"baseParameters": {
 						"source_system": {
-							"value": "@activity('read_table_details').output.firstRow.source_file_format\n",
+							"value": "@activity('read_table_details').output.firstRow.source_system\n",
 							"type": "Expression"
 						},
 						"landing_timestamp": {

@@ -144,15 +144,52 @@
 					"notebookPath": "/Users/bhaskaradhikari0@gmail.com/healthcare repo/healthcare-AZURE-Databricks/Landing_to_Bronze1",
 					"baseParameters": {
 						"source_system": {
-							"value": "@activity('read_table_details').output.firstRow.source_system",
+							"value": "@activity('read_table_details').output.firstRow.source_file_format\n",
 							"type": "Expression"
 						},
 						"landing_timestamp": {
-							"value": "@activity('read_table_details').output.firstRow.landing_timestamp",
+							"value": "@variables('start_time')",
 							"type": "Expression"
 						},
 						"table_name": {
+							"value": "@activity('read_table_details').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Bronze to silver",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Landing to bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/bhaskaradhikari0@gmail.com/healthcare repo/healthcare-AZURE-Databricks/Bronze_to_silver",
+					"baseParameters": {
+						"landing_timestamp": {
 							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('read_table_details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						}
 					}

@@ -200,9 +200,16 @@
 				}
 			},
 			{
-				"name": "Update fail status",
+				"name": "Update Success status",
 				"type": "Script",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Bronze to silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 2,
@@ -220,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "UPDATE ctrl.audit_log\nSET STATUS = 'FAILED' , end_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id =@{item().table_id};",
+								"value": "UPDATE ctrl.audit_log\nSET STATUS = 'SUCCESS' , end_time = SYSUTCDATETIME(), records_written =50\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id =@{pipeline().parameters.table_id};",
 								"type": "Expression"
 							}
 						}

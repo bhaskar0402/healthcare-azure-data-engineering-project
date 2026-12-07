@@ -55,8 +55,7 @@
 					{
 						"activity": "check load type",
 						"dependencyConditions": [
-							"Succeeded",
-							"Completed"
+							"Succeeded"
 						]
 					}
 				],

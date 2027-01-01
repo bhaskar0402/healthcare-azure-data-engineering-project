@@ -34,8 +34,6 @@
 			{
 				"name": "ingest_all_table",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "read_source_table",

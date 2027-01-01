@@ -55,7 +55,7 @@
 					{
 						"activity": "check source system",
 						"dependencyConditions": [
-							"Skipped"
+							"Succeeded"
 						]
 					}
 				],
